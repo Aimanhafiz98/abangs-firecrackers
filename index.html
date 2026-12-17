@@ -157,20 +157,34 @@
             animation: floatingBubblePulse 2.4s ease-in-out 1.2s infinite;
         }
         /* Animasi Watak Budak Kecil Menunjuk Sepanduk (Tepi Kiri Bawah - Peek & Pulse) */
-        @keyframes mascotPeekAndPulse {
-            0%, 100% {
-                transform: translateX(0px) scale(0.97);
+        @keyframes mascotBalloonFloatUp {
+            0% {
+                transform: translateY(0px) translateX(0px) rotate(-1.5deg);
+                opacity: 1;
             }
-            50% {
-                transform: translateX(5px) scale(1.04);
+            25% {
+                transform: translateY(-24vh) translateX(10px) rotate(2deg);
+                opacity: 1;
+            }
+            55% {
+                transform: translateY(-54vh) translateX(-8px) rotate(-2deg);
+                opacity: 0.95;
+            }
+            82% {
+                transform: translateY(-82vh) translateX(8px) rotate(1.5deg);
+                opacity: 0.55;
+            }
+            100% {
+                transform: translateY(-108vh) translateX(0px) rotate(-1deg);
+                opacity: 0;
             }
         }
         @keyframes bannerGentleSway {
             0%, 100% {
-                transform: rotate(-2deg) translateY(0px);
+                transform: rotate(-1.5deg) translateY(0px);
             }
             50% {
-                transform: rotate(2deg) translateY(-2.5px);
+                transform: rotate(1.5deg) translateY(-2px);
             }
         }
         @keyframes handPointBounce {
@@ -178,15 +192,15 @@
                 transform: translateY(0px);
             }
             50% {
-                transform: translateY(-3px);
+                transform: translateY(-2.5px);
             }
         }
         .mascot-promo-float {
-            animation: mascotPeekAndPulse 2.6s ease-in-out infinite;
-            will-change: transform;
+            animation: mascotBalloonFloatUp 14s ease-in-out 2 forwards;
+            will-change: transform, opacity;
         }
         .mascot-banner-sway {
-            transform-origin: bottom left;
+            transform-origin: center bottom;
             animation: bannerGentleSway 2.2s ease-in-out infinite;
         }
         .mascot-hand-point {
@@ -351,7 +365,7 @@
 
                 <div class="bg-emerald-950/50 border border-emerald-500/30 rounded-xl p-2.5 text-[11px] text-emerald-200 flex items-center gap-2">
                     <i class="fa-brands fa-whatsapp text-emerald-400 text-base flex-shrink-0"></i>
-                    <span>Perlukan gambar/video produk atau cari stok lain? Tekan terus pautan WhatsApp di atas halaman!</span>
+                    <span>Apa-apa pertanyaan atau mercun korang cari takde ? Cari kita kat WhatsApp dengan tekan butang "Roger Kita🤟" di halaman utama.</span>
                 </div>
             </div>
 
@@ -492,7 +506,7 @@
             </div>
 
             <!-- Butang Kawalan di Tengah -->
-            <div class="relative z-10 flex items-center justify-center gap-2.5 sm:gap-3 pt-0.5">
+            <div class="relative z-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-0.5">
                 <button type="button" onclick="toggleOwnerModal()" class="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-600 text-slate-100 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-md transition active:scale-95">
                     <i class="fa-solid fa-crown text-amber-400"></i>
                     <span>Panel Pemilik</span>
@@ -729,17 +743,17 @@
     <!-- WATAK BUDAK KECIL TERAPUNG TEPI KIRI BAWAH MENUNJUK SEPANDUK PROMOSI  -->
     <!-- ===================================================================== -->
     <div id="promoMarqueeBanner" class="fixed bottom-28 sm:bottom-32 left-2 sm:left-4 z-30 select-none">
-        <!-- Paparan Penuh Watak Budak + Sepanduk di Atas Tangan -->
-        <div id="mascotPromoExpanded" class="mascot-promo-float relative flex flex-col items-start">
+        <!-- Paparan Penuh Watak Budak + Sepanduk di Tengah-Tengah Pegangan -->
+        <div id="mascotPromoExpanded" class="hidden relative flex flex-col items-center">
             <!-- Butang Sorok Mini -->
             <button type="button" onclick="toggleMascotPromoMinimize(true)" title="Kecilkan sepanduk"
                 class="absolute -top-2 -right-2 z-20 w-5 h-5 rounded-full bg-slate-900 border border-slate-600 text-slate-300 hover:text-white text-[10px] flex items-center justify-center shadow-md">
                 <i class="fa-solid fa-minus"></i>
             </button>
 
-            <!-- Sepanduk di Atas Tangan Budak (Boleh Ditekan) -->
+            <!-- Sepanduk di Tengah-Tengah Atas Budak (Boleh Ditekan) -->
             <button type="button" onclick="handleMascotPromoClick()"
-                class="mascot-banner-sway group text-center ml-5 mb-0.5 px-3 py-1.5 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-500 border-2 border-amber-300 shadow-xl shadow-emerald-950/70 transition active:scale-95">
+                class="mascot-banner-sway group text-center mb-0.5 px-3 py-1.5 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-500 border-2 border-amber-300 shadow-xl shadow-emerald-950/70 transition active:scale-95">
                 <div class="flex flex-col items-center justify-center text-center">
                     <span class="text-[10px] sm:text-xs font-black text-white leading-tight tracking-wide drop-shadow">
                         🛒 Beli sekarang<br>jangan lupa tebus hadiah! 🎁
@@ -747,43 +761,43 @@
                 </div>
             </button>
 
-            <!-- Watak Budak Kecil Baju Melayu Menunjuk Tangan ke Atas -->
+            <!-- Watak Budak Kecil Baju Melayu Memegang Tengah-Tengah Sepanduk -->
             <button type="button" onclick="handleMascotPromoClick()" aria-label="Tebus Hadiah Pembelian RM100"
-                class="relative -mt-1 flex items-end focus:outline-none">
+                class="relative -mt-1 flex items-end justify-center focus:outline-none">
                 <svg width="64" height="72" viewBox="0 0 70 78" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_6px_12px_rgba(0,0,0,0.75)]">
                     <!-- Kaki -->
-                    <rect x="23" y="54" width="7" height="14" rx="3.5" fill="#064E3B"/>
-                    <rect x="34" y="54" width="7" height="14" rx="3.5" fill="#065F46"/>
+                    <rect x="25" y="54" width="7" height="14" rx="3.5" fill="#064E3B"/>
+                    <rect x="38" y="54" width="7" height="14" rx="3.5" fill="#065F46"/>
                     <!-- Kasut -->
-                    <ellipse cx="26.5" cy="69" rx="5.5" ry="3" fill="#FBBF24"/>
-                    <ellipse cx="37.5" cy="69" rx="5.5" ry="3" fill="#F59E0B"/>
+                    <ellipse cx="28.5" cy="69" rx="5.5" ry="3" fill="#FBBF24"/>
+                    <ellipse cx="41.5" cy="69" rx="5.5" ry="3" fill="#F59E0B"/>
                     <!-- Badan Baju Melayu Hijau Zamrud -->
-                    <path d="M20 34 C20 30, 44 30, 44 34 L46 55 L18 55 Z" fill="#10B981"/>
+                    <path d="M23 34 C23 30, 47 30, 47 34 L49 55 L21 55 Z" fill="#10B981"/>
                     <!-- Sampin Songket Emas -->
-                    <rect x="18" y="46" width="28" height="9" rx="2" fill="#F59E0B"/>
-                    <path d="M22 46 L25 55 M32 46 L35 55 M40 46 L43 55" stroke="#B45309" stroke-width="1.5"/>
-                    <!-- Tangan Kiri di Pinggang -->
-                    <path d="M20 36 Q13 42 19 47" stroke="#059669" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-                    <!-- Tangan Kanan Diangkat Menunjuk ke Atas ke Arah Sepanduk -->
+                    <rect x="21" y="46" width="28" height="9" rx="2" fill="#F59E0B"/>
+                    <path d="M25 46 L28 55 M35 46 L38 55 M43 46 L46 55" stroke="#B45309" stroke-width="1.5"/>
+                    <!-- Kedua-dua Tangan Diangkat ke Tengah Memegang Batang Sepanduk -->
                     <g class="mascot-hand-point">
-                        <path d="M43 36 L52 18" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
-                        <!-- Jari Telunjuk Menunjuk ke Atas -->
-                        <circle cx="52" cy="17" r="4" fill="#FDBA74"/>
-                        <path d="M52 15 L52 7" stroke="#FDBA74" stroke-width="3.2" stroke-linecap="round"/>
-                        <!-- Kilauan Bintang Kecil di Hujung Jari -->
-                        <circle cx="52" cy="4" r="2" fill="#FDE047"/>
+                        <!-- Batang Sepanduk Tengah -->
+                        <rect x="33.5" y="0" width="3" height="22" rx="1.5" fill="#F59E0B"/>
+                        <!-- Tangan Kiri memegang tengah -->
+                        <path d="M23 36 L30 17" stroke="#059669" stroke-width="5.5" stroke-linecap="round"/>
+                        <circle cx="31" cy="15" r="3.8" fill="#FDBA74"/>
+                        <!-- Tangan Kanan memegang tengah -->
+                        <path d="M47 36 L40 17" stroke="#10B981" stroke-width="5.5" stroke-linecap="round"/>
+                        <circle cx="39" cy="15" r="3.8" fill="#FDBA74"/>
                     </g>
                     <!-- Kepala Budak -->
-                    <circle cx="32" cy="21" r="11.5" fill="#FDBA74"/>
+                    <circle cx="35" cy="22" r="11.5" fill="#FDBA74"/>
                     <!-- Songkok Hitam -->
-                    <path d="M21 15 C21 8.5, 43 8.5, 43 15 L42 18 L22 18 Z" fill="#0F172A"/>
-                    <rect x="22" y="16.5" width="20" height="1.5" fill="#F59E0B"/>
+                    <path d="M24 16 C24 9.5, 46 9.5, 46 16 L45 19 L25 19 Z" fill="#0F172A"/>
+                    <rect x="25" y="17.5" width="20" height="1.5" fill="#F59E0B"/>
                     <!-- Mata Ceria & Senyuman -->
-                    <circle cx="28" cy="21.5" r="1.6" fill="#0F172A"/>
-                    <circle cx="36" cy="21.5" r="1.6" fill="#0F172A"/>
-                    <circle cx="28.5" cy="21" r="0.5" fill="#FFFFFF"/>
-                    <circle cx="36.5" cy="21" r="0.5" fill="#FFFFFF"/>
-                    <path d="M28.5 25.5 Q32 29 35.5 25.5" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                    <circle cx="31" cy="22.5" r="1.6" fill="#0F172A"/>
+                    <circle cx="39" cy="22.5" r="1.6" fill="#0F172A"/>
+                    <circle cx="31.5" cy="22" r="0.5" fill="#FFFFFF"/>
+                    <circle cx="39.5" cy="22" r="0.5" fill="#FFFFFF"/>
+                    <path d="M31.5 26.5 Q35 30 38.5 26.5" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round" fill="none"/>
                 </svg>
             </button>
         </div>
@@ -795,6 +809,14 @@
             🎡
         </button>
     </div>
+
+    <!-- BUTANG BULAT TERAPUNG BANTUAN / ROGER STOK (WHATSAPP) DI KANAN BAWAH (MUNCUL SELEPAS 15s - 20s) -->
+    <a id="floatingWhatsappBtn" href="https://wa.me/601115006143?text=ABANG%27SFIRECRACKERS*%20%F0%9F%A7%A8%F0%9F%8E%86%0A----------------------------------%0ACarian%20stok%20produk%0ANama%20Produk%3A%0AKod%20Produk%28jika%20ada%29%3A%0AGambar%20Produk%20untuk%20rujukan%28pilihan%29%0A%0ASaya%20cuba%20semak%20dengan%20supplier%20okeyy%20%F0%9F%98%85.%20Saya%20akan%20maklum%20kemudian." target="_blank" rel="noopener noreferrer"
+        class="hidden floating-bubble-pulse-2 fixed bottom-28 sm:bottom-32 right-3 sm:right-5 z-30 flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 border-2 border-emerald-200/80 text-white font-extrabold text-xs shadow-2xl shadow-emerald-950/70 transition active:scale-95"
+        title="Roger Kita via WhatsApp">
+        <i class="fa-brands fa-whatsapp text-lg"></i>
+        <span class="hidden sm:inline">Roger Kita 🤟</span>
+    </a>
 
     <!-- BAR TERAPUNG TROLI DI BAWAH SKRIN -->
     <div class="fixed bottom-10 sm:bottom-12 left-4 right-4 z-30 max-w-2xl mx-auto">
@@ -958,10 +980,47 @@
 
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Kaedah Pembayaran <span class="text-red-500">*</span></label>
-                            <select id="paymentMethod" class="w-full px-3.5 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
-                                <option value="QR / TRANSFER">QR / TRANSFER</option>
-                                <option value="CASH PAYMENT">CASH PAYMENT</option>
+                            <select id="paymentMethod" onchange="toggleDuitNowInfoBox()" required class="w-full px-3.5 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+                                <option value="">- Pilih Pembayaran -</option>
+                                <option value="DuitNow / QR">DuitNow / QR</option>
+                                <option value="CASH">CASH</option>
                             </select>
+                        </div>
+
+                        <!-- Kotak Maklumat Pembayaran DuitNow / QRPay (Muncul Automatik Bila Dipilih) -->
+                        <div id="duitNowInfoBox" class="hidden bg-gradient-to-br from-pink-950/60 via-slate-900 to-slate-950 border border-pink-500/40 rounded-xl p-3.5 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <div id="paymentBrandLogoBox" class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-black text-sm shadow-md overflow-hidden flex-shrink-0">
+                                        🧨
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded bg-pink-600 text-white text-[10px] font-black tracking-wide">DuitNow QR</span>
+                                    <span class="text-xs font-extrabold text-white">Maklumat Pembayaran</span>
+                                </div>
+                                <i class="fa-solid fa-qrcode text-pink-400 text-base"></i>
+                            </div>
+                            <div id="buyerPaymentQrBox" class="hidden flex flex-col items-center bg-white rounded-xl p-2.5 mx-auto w-fit shadow-lg">
+                                <img id="buyerPaymentQrImg" src="" alt="Kod QR Pembayaran" class="w-44 h-44 object-contain rounded-lg">
+                            </div>
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-2.5 text-[11px] sm:text-xs text-slate-200 space-y-1.5">
+                                <p>Nama Akaun: <b id="buyerPaymentAccName" class="text-amber-300">-</b></p>
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="truncate">No. Akaun: <b id="buyerPaymentAccNo" class="font-mono text-white">-</b></p>
+                                    <button type="button" id="copyPaymentAccBtn" onclick="copyPaymentAccountNo()"
+                                        class="px-2.5 py-1 rounded-lg bg-pink-600/25 hover:bg-pink-600/40 border border-pink-500/40 text-pink-200 text-[10px] font-extrabold flex items-center gap-1 flex-shrink-0 transition active:scale-95">
+                                        <i class="fa-regular fa-copy"></i>
+                                        <span>Salin</span>
+                                    </button>
+                                </div>
+                                <p>Bank / DuitNow: <b id="buyerPaymentBank" class="text-white">-</b></p>
+                                <p class="text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">
+                                    <i class="fa-solid fa-circle-info text-pink-400 mr-1"></i>Imbas kod QR atau buat pindahan DuitNow setelah jumlah akhir disahkan di WhatsApp.
+                                </p>
+                            </div>
+                            <p class="text-[10px] text-emerald-300 font-semibold flex items-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                                <span>Sila hantar tangkap layar (resit) pembayaran di WhatsApp selepas membuat bayaran.</span>
+                            </p>
                         </div>
 
                         <div>
@@ -979,6 +1038,9 @@
                             <i class="fa-brands fa-whatsapp text-xl"></i>
                             <span>Sahkan & Hantar ke WhatsApp</span>
                         </button>
+                        <p class="text-[11px] text-slate-400 text-center leading-snug pt-0.5">
+                            Maklumat DuitNow&amp;QR code akan diberi selepas anda mengesahkan pesanan di WhatsApp
+                        </p>
                     </form>
 
                 </div>
@@ -1197,6 +1259,63 @@
                     <p class="text-[11px] text-slate-400 mt-1.5">
                         * Pilih terus gambar dari telefon/komputer atau masukkan pautan URL gambar logo untuk dipaparkan kepada semua pelanggan.
                     </p>
+                </div>
+
+                <!-- Tetapan Maklumat Pembayaran & Gambar Kod QR (Admin) -->
+                <div class="bg-slate-950 border border-pink-500/30 rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="text-sm font-bold text-pink-400 uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>Tetapan Maklumat Pembayaran DuitNow / QR</span>
+                        </h3>
+                        <button type="button" onclick="resetPaymentInfo()" class="text-xs text-slate-400 hover:text-red-400 underline">
+                            Kosongkan Maklumat
+                        </button>
+                    </div>
+                    <form onsubmit="savePaymentInfo(event)" class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Nama Akaun</label>
+                                <input type="text" id="adminPaymentAccName" placeholder="Cth: ABANG'S ENTERPRISE"
+                                    class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-pink-500">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Nombor Akaun</label>
+                                <input type="text" id="adminPaymentAccNo" placeholder="Cth: 123456789012"
+                                    class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-pink-500">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Bank / DuitNow</label>
+                                <input type="text" id="adminPaymentBank" placeholder="Cth: Maybank / DuitNow"
+                                    class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-pink-500">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-[11px] font-semibold text-slate-300">Gambar Kod QR DuitNow (Muat Naik Galeri atau URL)</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <label class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-pink-500/50 text-pink-300 font-bold text-xs rounded-xl cursor-pointer flex items-center justify-center gap-2 transition active:scale-95 whitespace-nowrap">
+                                    <i class="fa-solid fa-upload"></i>
+                                    <span>Muat Naik Gambar QR</span>
+                                    <input type="file" id="paymentQrFileInput" accept="image/*" onchange="handleLocalImageUpload(event, 'adminPaymentQrInput', 'adminPaymentQrPreviewBox', 520, 0.85)" class="hidden">
+                                </label>
+                                <input type="text" id="adminPaymentQrInput" oninput="updateImagePreviewFromInput('adminPaymentQrInput', 'adminPaymentQrPreviewBox')" placeholder="Atau tampal pautan URL gambar QR (https://...)"
+                                    class="flex-1 px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-pink-500">
+                                <button type="submit" class="px-5 py-2 bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs sm:text-sm rounded-xl transition active:scale-95 whitespace-nowrap">
+                                    <i class="fa-solid fa-floppy-disk mr-1"></i>Simpan
+                                </button>
+                            </div>
+                            <div id="adminPaymentQrPreviewBox" class="hidden items-center justify-between gap-2.5 bg-slate-900/90 border border-slate-800 rounded-xl p-2">
+                                <div class="flex items-center gap-2.5">
+                                    <img src="" alt="Pratonton Kod QR" class="w-14 h-14 rounded-lg object-contain bg-white border border-pink-500/40 p-0.5">
+                                    <span class="text-[11px] text-emerald-300 font-semibold">Gambar kod QR sedia disimpan & dipaparkan kepada pelanggan.</span>
+                                </div>
+                                <button type="button" onclick="clearUploadedImageField('adminPaymentQrInput', 'paymentQrFileInput', 'adminPaymentQrPreviewBox')" class="px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400 text-[11px] font-bold">
+                                    Buang QR
+                                </button>
+                            </div>
+                        </div>
+                    </form>
                 </div>
 
                 <!-- Borang Tambah / Kemaskini Produk -->
@@ -1735,10 +1854,17 @@
         const STORAGE_KEY_BRAND_LOGO = "abangsfirecrackers_brand_logo_v1";
         const STORAGE_KEY_COMMISSION_RATE = "abangsfirecrackers_commission_rate_v1";
         const STORAGE_KEY_AGENTS = "abangsfirecrackers_agents_v1";
+        const STORAGE_KEY_PAYMENT_INFO = "abangsfirecrackers_payment_info_v1";
 
         const DEFAULT_AGENTS = ["AIMAN", "ADIB", "IZHAN"];
 
         let brandLogoUrl = "";
+        let paymentInfo = {
+            accountName: "",
+            accountNo: "",
+            bankName: "",
+            qrImageUrl: ""
+        };
         let COMMISSION_RATE_PERCENT = 20;
         let agentsList = [...DEFAULT_AGENTS];
         let lockedReferralAgent = "";
@@ -2078,19 +2204,14 @@
         // =====================================================================
         // FUNGSI TERAS: POP-UP PANDUAN, TOAST, PENYIMPANAN, LOGO & SEGERAK AWAN
         // =====================================================================
-        function closeWelcomeGuideModal() {
-            const modal = document.getElementById("welcomeGuideModal");
-            if (modal) modal.classList.add("hidden");
-        }
-
         function showToast(message, type = "info") {
             const container = document.getElementById("toastContainer");
             if (!container) return;
 
-            const styles = {
-                success: "bg-emerald-950/95 border-emerald-500/60 text-emerald-100",
-                error: "bg-red-950/95 border-red-500/60 text-red-100",
-                info: "bg-slate-900/95 border-amber-500/50 text-amber-100"
+            const colors = {
+                success: "bg-emerald-950/95 border-emerald-500/60 text-emerald-200",
+                error: "bg-red-950/95 border-red-500/60 text-red-200",
+                info: "bg-slate-900/95 border-amber-500/50 text-amber-200"
             };
             const icons = {
                 success: "fa-circle-check text-emerald-400",
@@ -2099,71 +2220,96 @@
             };
 
             const toast = document.createElement("div");
-            toast.className = `pointer-events-auto border rounded-xl px-4 py-3 shadow-2xl backdrop-blur-md flex items-center gap-2.5 text-xs sm:text-sm font-semibold transition-all duration-300 ${styles[type] || styles.info}`;
-            toast.innerHTML = `
-                <i class="fa-solid ${icons[type] || icons.info} text-base flex-shrink-0"></i>
-                <span class="flex-1 leading-snug">${message}</span>
-            `;
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md text-xs sm:text-sm font-bold transition-all duration-300 opacity-0 translate-y-[-8px] ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base flex-shrink-0"></i><span>${message}</span>`;
+
             container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove("opacity-0", "translate-y-[-8px]");
+            });
 
             setTimeout(() => {
-                toast.style.opacity = "0";
-                toast.style.transform = "translateY(-8px)";
+                toast.classList.add("opacity-0", "translate-y-[-8px]");
                 setTimeout(() => toast.remove(), 300);
             }, 3200);
         }
 
         function loadFromStorage() {
-            try {
-                const savedCats = JSON.parse(localStorage.getItem(STORAGE_KEY_CATEGORIES) || "null");
-                categories = Array.isArray(savedCats) && savedCats.length > 0
-                    ? savedCats
-                    : [...DEFAULT_CATEGORIES];
-
-                const savedProds = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || "null");
-                products = Array.isArray(savedProds) && savedProds.length > 0
-                    ? savedProds
-                    : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-
-                const savedCart = JSON.parse(localStorage.getItem(STORAGE_KEY_CART) || "[]");
-                cart = Array.isArray(savedCart) ? savedCart : [];
-
-                const savedHist = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || "[]");
-                purchaseHistory = Array.isArray(savedHist) ? savedHist : [];
-
-                const savedWheelPhones = JSON.parse(localStorage.getItem(STORAGE_KEY_WHEEL_PHONES) || "{}");
-                usedWheelPhones = savedWheelPhones && typeof savedWheelPhones === "object" ? savedWheelPhones : {};
-
-                const savedWheelCfg = JSON.parse(localStorage.getItem(STORAGE_KEY_WHEEL_CONFIG) || "null");
-                if (savedWheelCfg) {
-                    if (Array.isArray(savedWheelCfg.segments) && savedWheelCfg.segments.length > 0) {
-                        WHEEL_SEGMENTS = savedWheelCfg.segments;
-                    }
-                    if (typeof savedWheelCfg.minSpend === "number" && savedWheelCfg.minSpend > 0) {
-                        MIN_SPEND_FOR_WHEEL = savedWheelCfg.minSpend;
-                    }
-                    if (typeof savedWheelCfg.enabled === "boolean") {
-                        IS_WHEEL_DISCOUNT_ENABLED = savedWheelCfg.enabled;
-                    }
+            const safeParse = (key, fallback) => {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (err) {
+                    console.warn(`Gagal membaca ${key} dari storan:`, err);
+                    return fallback;
                 }
+            };
 
-                brandLogoUrl = localStorage.getItem(STORAGE_KEY_BRAND_LOGO) || "";
+            const savedCats = safeParse(STORAGE_KEY_CATEGORIES, null);
+            categories = Array.isArray(savedCats) && savedCats.length > 0
+                ? savedCats
+                : [...DEFAULT_CATEGORIES];
 
-                const savedCommRate = parseFloat(localStorage.getItem(STORAGE_KEY_COMMISSION_RATE) || "20");
-                COMMISSION_RATE_PERCENT = !isNaN(savedCommRate) ? savedCommRate : 20;
+            const savedProds = safeParse(STORAGE_KEY_PRODUCTS, null);
+            products = Array.isArray(savedProds) && savedProds.length > 0
+                ? savedProds
+                : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
 
-                const savedAgents = JSON.parse(localStorage.getItem(STORAGE_KEY_AGENTS) || "null");
-                agentsList = Array.isArray(savedAgents) && savedAgents.length > 0
-                    ? savedAgents
-                    : [...DEFAULT_AGENTS];
-            } catch (e) {
-                console.warn("Ralat membaca localStorage:", e);
-                categories = [...DEFAULT_CATEGORIES];
-                products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-                cart = [];
-                purchaseHistory = [];
-                usedWheelPhones = {};
-                agentsList = [...DEFAULT_AGENTS];
+            const savedCart = safeParse(STORAGE_KEY_CART, null);
+            cart = Array.isArray(savedCart) ? savedCart : [];
+
+            const savedHistory = safeParse(STORAGE_KEY_HISTORY, null);
+            purchaseHistory = Array.isArray(savedHistory) ? savedHistory : [];
+
+            const savedWheelPhones = safeParse(STORAGE_KEY_WHEEL_PHONES, null);
+            usedWheelPhones = savedWheelPhones && typeof savedWheelPhones === "object" ? savedWheelPhones : {};
+
+            const savedWheelConfig = safeParse(STORAGE_KEY_WHEEL_CONFIG, null);
+            if (savedWheelConfig && typeof savedWheelConfig === "object") {
+                if (Array.isArray(savedWheelConfig.segments) && savedWheelConfig.segments.length > 0) {
+                    WHEEL_SEGMENTS = savedWheelConfig.segments;
+                }
+                if (typeof savedWheelConfig.minSpend === "number" && savedWheelConfig.minSpend > 0) {
+                    MIN_SPEND_FOR_WHEEL = savedWheelConfig.minSpend;
+                }
+                if (typeof savedWheelConfig.enabled === "boolean") {
+                    IS_WHEEL_DISCOUNT_ENABLED = savedWheelConfig.enabled;
+                }
+            }
+
+            brandLogoUrl = localStorage.getItem(STORAGE_KEY_BRAND_LOGO) || "";
+
+            const savedPayment = safeParse(STORAGE_KEY_PAYMENT_INFO, null);
+            if (savedPayment && typeof savedPayment === "object") {
+                paymentInfo = {
+                    accountName: savedPayment.accountName || "",
+                    accountNo: savedPayment.accountNo || "",
+                    bankName: savedPayment.bankName || "",
+                    qrImageUrl: savedPayment.qrImageUrl || ""
+                };
+            }
+
+            const savedCommRate = parseFloat(localStorage.getItem(STORAGE_KEY_COMMISSION_RATE));
+            if (!isNaN(savedCommRate) && savedCommRate >= 0 && savedCommRate <= 100) {
+                COMMISSION_RATE_PERCENT = savedCommRate;
+            }
+
+            const savedAgents = safeParse(STORAGE_KEY_AGENTS, null);
+            agentsList = Array.isArray(savedAgents) && savedAgents.length > 0
+                ? savedAgents
+                : [...DEFAULT_AGENTS];
+        }
+
+        function closeWelcomeGuideModal() {
+            const modal = document.getElementById("welcomeGuideModal");
+            if (modal) modal.classList.add("hidden");
+
+            const mascot = document.getElementById("mascotPromoExpanded");
+            if (mascot) {
+                mascot.classList.remove("hidden");
+                mascot.classList.remove("mascot-promo-float");
+                void mascot.offsetWidth;
+                mascot.classList.add("mascot-promo-float");
             }
         }
 
@@ -2207,6 +2353,7 @@
         function applyBrandLogo() {
             const mainBox = document.getElementById("brandLogoBox");
             const welcomeBox = document.getElementById("welcomeLogoBox");
+            const paymentBox = document.getElementById("paymentBrandLogoBox");
             const urlInput = document.getElementById("brandLogoUrlInput");
 
             if (urlInput && document.activeElement !== urlInput) {
@@ -2224,6 +2371,91 @@
 
             renderContent(mainBox, "w-full h-full object-cover rounded-2xl");
             renderContent(welcomeBox, "w-full h-full object-cover rounded-xl");
+            renderContent(paymentBox, "w-full h-full object-cover rounded-lg");
+        }
+
+        function applyPaymentInfo() {
+            const accNameEl = document.getElementById("buyerPaymentAccName");
+            const accNoEl = document.getElementById("buyerPaymentAccNo");
+            const bankEl = document.getElementById("buyerPaymentBank");
+            const qrBoxEl = document.getElementById("buyerPaymentQrBox");
+            const qrImgEl = document.getElementById("buyerPaymentQrImg");
+            const copyBtn = document.getElementById("copyPaymentAccBtn");
+
+            if (accNameEl) accNameEl.textContent = paymentInfo.accountName || "-";
+            if (accNoEl) accNoEl.textContent = paymentInfo.accountNo || "-";
+            if (bankEl) bankEl.textContent = paymentInfo.bankName || "-";
+            if (copyBtn) copyBtn.classList.toggle("hidden", !paymentInfo.accountNo);
+
+            if (qrBoxEl && qrImgEl) {
+                if (paymentInfo.qrImageUrl) {
+                    qrImgEl.src = paymentInfo.qrImageUrl;
+                    qrBoxEl.classList.remove("hidden");
+                } else {
+                    qrImgEl.src = "";
+                    qrBoxEl.classList.add("hidden");
+                }
+            }
+
+            const adminName = document.getElementById("adminPaymentAccName");
+            const adminNo = document.getElementById("adminPaymentAccNo");
+            const adminBank = document.getElementById("adminPaymentBank");
+            const adminQr = document.getElementById("adminPaymentQrInput");
+            if (adminName && document.activeElement !== adminName) adminName.value = paymentInfo.accountName || "";
+            if (adminNo && document.activeElement !== adminNo) adminNo.value = paymentInfo.accountNo || "";
+            if (adminBank && document.activeElement !== adminBank) adminBank.value = paymentInfo.bankName || "";
+            if (adminQr && document.activeElement !== adminQr) {
+                adminQr.value = paymentInfo.qrImageUrl || "";
+                updateImagePreviewFromInput("adminPaymentQrInput", "adminPaymentQrPreviewBox");
+            }
+        }
+
+        function savePaymentInfo(e) {
+            e.preventDefault();
+            paymentInfo = {
+                accountName: (document.getElementById("adminPaymentAccName")?.value || "").trim(),
+                accountNo: (document.getElementById("adminPaymentAccNo")?.value || "").trim(),
+                bankName: (document.getElementById("adminPaymentBank")?.value || "").trim(),
+                qrImageUrl: (document.getElementById("adminPaymentQrInput")?.value || "").trim()
+            };
+            localStorage.setItem(STORAGE_KEY_PAYMENT_INFO, JSON.stringify(paymentInfo));
+            applyPaymentInfo();
+            if (typeof window.pushStoreStateToCloud === "function") {
+                window.pushStoreStateToCloud();
+            }
+            showToast("Maklumat pembayaran & kod QR berjaya disimpan!", "success");
+        }
+
+        function resetPaymentInfo() {
+            paymentInfo = { accountName: "", accountNo: "", bankName: "", qrImageUrl: "" };
+            localStorage.setItem(STORAGE_KEY_PAYMENT_INFO, JSON.stringify(paymentInfo));
+            clearUploadedImageField("adminPaymentQrInput", "paymentQrFileInput", "adminPaymentQrPreviewBox");
+            applyPaymentInfo();
+            if (typeof window.pushStoreStateToCloud === "function") {
+                window.pushStoreStateToCloud();
+            }
+            showToast("Maklumat pembayaran telah dikosongkan.", "info");
+        }
+
+        function copyPaymentAccountNo() {
+            const accNo = (paymentInfo.accountNo || "").trim();
+            if (!accNo) {
+                showToast("Tiada nombor akaun untuk disalin.", "error");
+                return;
+            }
+            const tempInput = document.createElement("textarea");
+            tempInput.value = accNo;
+            tempInput.style.position = "fixed";
+            tempInput.style.opacity = "0";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast(`Nombor akaun (${accNo}) berjaya disalin!`, "success");
+            } catch (err) {
+                showToast("Gagal menyalin nombor akaun.", "error");
+            }
+            document.body.removeChild(tempInput);
         }
 
         function saveBrandLogo(e) {
@@ -2337,6 +2569,7 @@
                 categories,
                 products,
                 brandLogoUrl,
+                paymentInfo,
                 commissionRatePercent: COMMISSION_RATE_PERCENT,
                 agentsList,
                 wheelConfig: {
@@ -2361,6 +2594,16 @@
                 brandLogoUrl = data.brandLogoUrl;
                 localStorage.setItem(STORAGE_KEY_BRAND_LOGO, brandLogoUrl);
                 applyBrandLogo();
+            }
+            if (data.paymentInfo && typeof data.paymentInfo === "object") {
+                paymentInfo = {
+                    accountName: data.paymentInfo.accountName || "",
+                    accountNo: data.paymentInfo.accountNo || "",
+                    bankName: data.paymentInfo.bankName || "",
+                    qrImageUrl: data.paymentInfo.qrImageUrl || ""
+                };
+                localStorage.setItem(STORAGE_KEY_PAYMENT_INFO, JSON.stringify(paymentInfo));
+                applyPaymentInfo();
             }
             if (typeof data.commissionRatePercent === "number") {
                 COMMISSION_RATE_PERCENT = data.commissionRatePercent;
@@ -2879,6 +3122,13 @@
         function hideBuyerForm() {
             document.getElementById("orderForm")?.classList.add("hidden");
             document.getElementById("proceedCheckoutBox")?.classList.remove("hidden");
+        }
+
+        function toggleDuitNowInfoBox() {
+            const method = document.getElementById("paymentMethod")?.value || "";
+            const infoBox = document.getElementById("duitNowInfoBox");
+            if (!infoBox) return;
+            infoBox.classList.toggle("hidden", method !== "DuitNow / QR");
         }
 
         function submitToWhatsApp(e) {
@@ -4261,6 +4511,7 @@ ${promoText}
             detectReferralFromUrl();
             populateBuyerReferenceSelect();
             applyBrandLogo();
+            applyPaymentInfo();
             applyWheelEnabledVisibility();
             renderCategoryTabs();
             populateCategorySelect();
@@ -4273,6 +4524,15 @@ ${promoText}
             drawLuckyWheel(0);
             initFireworksAnimation();
             initRandomFlyingBanners();
+
+            // Paparkan butang WhatsApp terapung secara rawak selepas 15 hingga 20 saat
+            const waDelayMs = 15000 + Math.floor(Math.random() * 5001);
+            setTimeout(() => {
+                const waBtn = document.getElementById("floatingWhatsappBtn");
+                if (waBtn) {
+                    waBtn.classList.remove("hidden");
+                }
+            }, waDelayMs);
         }
 
         if (document.readyState === "loading") {
